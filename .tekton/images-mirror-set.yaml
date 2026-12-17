@@ -16,3 +16,6 @@ spec:
   - mirrors:
     - quay.io/redhat-user-workloads/ocp-isc-tenant/openshift-selinuxd-rhel9-container-release
     source: registry.redhat.io/compliance/openshift-selinuxd-rhel9
+  - mirrors:
+    - quay.io/redhat-user-workloads/ocp-isc-tenant/openshift-selinuxd-rhel10-container-release
+    source: registry.redhat.io/compliance/openshift-selinuxd-rhel10
