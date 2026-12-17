@@ -12,7 +12,7 @@ NEW_BUNDLE="quay.io/redhat-user-workloads/ocp-isc-tenant/security-profiles-opera
 REDHAT_REGISTRY_REPO="registry.redhat.io/compliance/openshift-security-profiles-operator-bundle"
 
 # (Optional) Some additional parameters you might use later
-OP_V="1.0.1"
+OP_V="1.0.2"
 CSV_NEW="security-profiles-operator.v${OP_V}"
 SKIP_RANGE=">=0.4.1 <${OP_V}"
 
