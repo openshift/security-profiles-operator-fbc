@@ -14,7 +14,7 @@ spec:
     name: component_security-profiles-operator-fbc-4-14
   params:
     - name: gangway_api_url
-      value: https://gangway-ci.apps.ci.l2s4.p1.openshiftapps.com
+      value: https://gangway-ci.apps.master.ci.devcluster.openshift.com
     - name: ocp_ci_job_name
       value: periodic-ci-openshift-openshift-tests-private-release-4.14-amd64-nightly-gcp-ipi-proxy-etcd-encryption-f60-security-profiles
     - name: index_image
