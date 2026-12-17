@@ -52,7 +52,7 @@ entries:
   schema: olm.bundle
 - image: registry.redhat.io/compliance/openshift-security-profiles-operator-bundle@sha256:3818e4f8c894d36301545c2e4e4f83df64dcb3faef357a1d0e98959d709206b5
   schema: olm.bundle
-- image: registry.redhat.io/compliance/openshift-security-profiles-operator-bundle@sha256:c195299c621f473028b80cdd38b133573526650a59f1e11606ed3743608389b6
+- image: registry.redhat.io/compliance/openshift-security-profiles-operator-bundle@sha256:8a5000c4f83c6d276a9c38e1166cbc02a7d3fd75ef5975c1b4e4552b533540e1
   schema: olm.bundle
 schema: olm.template.basic
 
