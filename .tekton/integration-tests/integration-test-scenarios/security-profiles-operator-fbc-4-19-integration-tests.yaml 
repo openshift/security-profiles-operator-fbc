@@ -14,9 +14,9 @@ spec:
     name: component_security-profiles-operator-fbc-4-19
   params:
     - name: gangway_api_url
-      value: https://gangway-ci.apps.ci.l2s4.p1.openshiftapps.com
+      value: https://gangway-ci.apps.master.ci.devcluster.openshift.com
     - name: ocp_ci_job_name
-      value: periodic-ci-openshift-openshift-tests-private-release-4.19-amd64-nightly-metal-ipi-ovn-ipv4-f28-security-profiles
+      value: periodic-ci-openshift-openshift-tests-private-release-4.19-amd64-nightly-metal-ipi-ovn-ipv4-f999-security-profiles
     - name: index_image
       value: MULTISTAGE_PARAM_OVERRIDE_INDEX_IMAGE
   resolverRef:
