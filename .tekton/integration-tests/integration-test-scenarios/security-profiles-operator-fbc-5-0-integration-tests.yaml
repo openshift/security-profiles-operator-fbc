@@ -19,6 +19,8 @@ spec:
       value: periodic-ci-openshift-openshift-tests-private-release-5.0-amd64-nightly-metal-ds-ipi-ovn-lvms-f14-security-profiles
     - name: index_image
       value: MULTISTAGE_PARAM_OVERRIDE_INDEX_IMAGE
+    - name: extra_envs
+      value: '{"MULTISTAGE_PARAM_OVERRIDE_LVM_OPERATOR_SUB_CHANNEL": "stable-5.0"}'
   resolverRef:
     params:
       - name: url

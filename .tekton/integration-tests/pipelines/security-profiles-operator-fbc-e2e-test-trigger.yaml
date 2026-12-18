@@ -27,6 +27,13 @@ spec:
     - name: index_image
       description: 'The key name for the parameter override (e.g., INDEX_IMAGE)'
       type: string
+    - name: extra_envs
+      description: >-
+        Optional JSON object of extra environment variables for the triggered job (string values), merged into
+        the Gangway request, e.g. {"MULTISTAGE_PARAM_OVERRIDE_FOO": "bar"}. A job only takes the variables
+        its steps declare with the MULTISTAGE_PARAM_OVERRIDE_ prefix. The index image key always wins.
+      default: '{}'
+      type: string
   tasks:
     - name: parse-metadata
       taskRef:
@@ -58,6 +65,8 @@ spec:
           value: "$(tasks.parse-metadata.results.component-container-image)"
         - name: INDEX_IMAGE
           value: "$(params.index_image)"
+        - name: EXTRA_ENVS
+          value: "$(params.extra_envs)"
       taskSpec:
         params:
           - name: GANGWAY_API_URL
@@ -68,6 +77,9 @@ spec:
             type: string
           - name: INDEX_IMAGE
             type: string
+          - name: EXTRA_ENVS
+            type: string
+            default: '{}'
         volumes:
           - name: credentials
             emptyDir: {}
@@ -91,6 +103,8 @@ spec:
                 value: "$(params.OCP_CI_JOB_NAME)"
               - name: INDEX_IMAGE
                 value: "$(params.INDEX_IMAGE)"
+              - name: EXTRA_ENVS
+                value: "$(params.EXTRA_ENVS)"
             image: registry.redhat.io/openshift4/ose-cli-rhel9:v4.20
             script: |
               # Apply delay to stagger concurrent test triggers
@@ -100,15 +114,24 @@ spec:
 
               # Create the JSON payload dynamically with the configurable key
               dnf -y install jq
+
+              # Optional extra envs from the scenario. Check them before anything is triggered:
+              # a bad value must fail here, never send a half-configured job.
+              EXTRA_ENVS_JSON="${EXTRA_ENVS}"
+              if [ -z "${EXTRA_ENVS_JSON}" ]; then EXTRA_ENVS_JSON='{}'; fi
+              if ! printf '%s' "${EXTRA_ENVS_JSON}" | jq -e 'type == "object" and all(.[]; type == "string")' >/dev/null 2>&1; then
+                echo "extra_envs must be a JSON object with string values, got: ${EXTRA_ENVS_JSON}"
+                exit 1
+              fi
+
               JSON_PAYLOAD=$(jq -n \
                 --arg key "${INDEX_IMAGE}" \
                 --arg value "${FBC_FRAGMENT}" \
+                --argjson extra "${EXTRA_ENVS_JSON}" \
                 '{
                   "job_execution_type": "1",
                   "pod_spec_options": {
-                    "envs": {
-                      ($key): $value
-                    }
+                    "envs": ($extra + {($key): $value})
                   }
                 }')
 
