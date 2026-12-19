@@ -105,7 +105,7 @@ spec:
                 value: "$(params.INDEX_IMAGE)"
               - name: EXTRA_ENVS
                 value: "$(params.EXTRA_ENVS)"
-            image: registry.redhat.io/openshift4/ose-cli-rhel9:v4.20
+            image: registry.redhat.io/openshift4/ose-cli-rhel9:v4.22
             script: |
               # Apply delay to stagger concurrent test triggers
               INITIAL_DELAY=$(( (RANDOM % 60) + 5 ))  # Reduced to 5-65 seconds
